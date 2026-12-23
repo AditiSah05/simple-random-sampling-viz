@@ -1,48 +1,121 @@
 {
  "geoms": {
- "geom1_point_grid": {
- "geom": "point",
-"classed": "geom1_point_grid",
+ "geom1_tile_population": {
+ "geom": "rect",
+"classed": "geom1_tile_population",
 "aes": {
 "x": "x",
 "y": "y",
-"colour": "status",
-"size": "status",
-"showSelected1": "iter",
-"showSelected2": "status"
+"fill": "selected",
+"showSelected1": "sample",
+"showSelected2": "selected"
 },
 "params": {
  "na.rm": false,
 "na.rm": false,
-"showSelected": [ "iter", "status" ],
-"help_showSelected": [ "iter", "status" ] 
+"colour": "#FFFFFF",
+"size":      0.6,
+"showSelected": [ "sample", "selected" ],
+"help_showSelected": [ "sample", "selected" ] 
 },
 "types": {
-"colour": "rgb",
-"size": "numeric",
+"fill": "rgb",
 "x": "numeric",
 "y": "numeric",
 "showSelected1": "integer",
 "showSelected2": "character",
 "PANEL": "integer",
 "group": "character",
-"fill": "rgb"
+"xmin": "numeric",
+"xmax": "numeric",
+"ymin": "numeric",
+"ymax": "numeric"
+},
+"chunk_order": [
+ "sample" 
+],
+"nest_order": [
+ "showSelected2" 
+],
+"subset_order": [
+ "showSelected2" 
+],
+"columns": {
+ "common": [
+ "group",
+"x",
+"xmax",
+"xmin",
+"y",
+"ymax",
+"ymin" 
+] 
+},
+"chunks": {
+ "1": 1,
+"2": 2,
+"3": 3,
+"4": 4,
+"5": 5,
+"6": 6,
+"7": 7,
+"8": 8,
+"9": 9,
+"10": 10,
+"11": 11,
+"12": 12,
+"13": 13,
+"14": 14,
+"15": 15,
+"16": 16,
+"17": 17,
+"18": 18,
+"19": 19,
+"20": 20 
+},
+"total": 20 
+},
+"geom2_text_population": {
+ "geom": "text",
+"classed": "geom2_text_population",
+"aes": {
+"x": "0.6",
+"y": "10.9",
+"label": "sprintf(\"Sample %d  |  mean = %.2f  |  pop mean = %.2f\", sample, sample_mean, pop_mean)",
+"showSelected1": "sample"
+},
+"params": {
+ "parse": false,
+"check_overlap": false,
+"na.rm": false,
+"na.rm": false,
+"colour": "#18181B",
+"size":      4.5,
+"showSelected": "sample",
+"help_showSelected": "sample",
+"anchor": "start" 
+},
+"types": {
+"x": "numeric",
+"y": "numeric",
+"label": "character",
+"showSelected1": "integer",
+"PANEL": "integer",
+"group": "character"
 },
 "chunk_order": [],
 "nest_order": [
- "showSelected1",
-"showSelected2" 
+ "showSelected1" 
 ],
 "subset_order": [
- "showSelected1",
-"showSelected2" 
+ "showSelected1" 
 ],
 "chunks": 1,
 "total": 1 
 },
-"geom2_hline_mean": {
+"geom3_hline_means": {
  "geom": "hline",
-"classed": "geom2_hline_mean",
+"classed": "geom3_hline_means",
 "aes": {
 "yintercept": "yintercept"
 },
@@ -63,20 +136,20 @@
 "chunks": 1,
 "total": 1 
 },
-"geom3_tallrect_mean": {
+"geom4_tallrect_means": {
  "geom": "tallrect",
-"classed": "geom3_tallrect_mean",
+"classed": "geom4_tallrect_means",
 "aes": {
-"xmin": "iter - 0.4",
-"xmax": "iter + 0.4",
-"clickSelects": "iter"
+"xmin": "sample - 0.4",
+"xmax": "sample + 0.4",
+"clickSelects": "sample"
 },
 "params": {
  "na.rm": false,
 "na.rm": false,
 "alpha":      0.2,
-"clickSelects": "iter",
-"help_clickSelects": "iter" 
+"clickSelects": "sample",
+"help_clickSelects": "sample" 
 },
 "types": {
 "xmin": "numeric",
@@ -91,17 +164,45 @@
 "chunks": 1,
 "total": 1 
 },
-"geom4_line_mean": {
- "geom": "line",
-"classed": "geom4_line_mean",
+"geom5_ribbon_means": {
+ "geom": "ribbon",
+"classed": "geom5_ribbon_means",
 "aes": {
-"x": "iter",
+"x": "sample",
+"ymin": "pmin(sample_mean, pop_mean)",
+"ymax": "pmax(sample_mean, pop_mean)"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"fill": "#047857",
+"alpha":     0.15 
+},
+"types": {
+"x": "numeric",
+"ymin": "numeric",
+"ymax": "numeric",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom6_line_means": {
+ "geom": "line",
+"classed": "geom6_line_means",
+"aes": {
+"x": "sample",
 "y": "sample_mean"
 },
 "params": {
  "na.rm": false,
 "na.rm": false,
-"colour": "#18181B" 
+"colour": "#18181B",
+"size":      0.8 
 },
 "types": {
 "x": "numeric",
@@ -115,21 +216,153 @@
 "chunks": 1,
 "total": 1 
 },
-"geom5_point_mean": {
+"geom7_point_means": {
  "geom": "point",
-"classed": "geom5_point_mean",
+"classed": "geom7_point_means",
 "aes": {
-"x": "iter",
+"x": "sample",
 "y": "sample_mean",
-"clickSelects": "iter"
+"clickSelects": "sample"
 },
 "params": {
  "na.rm": false,
 "na.rm": false,
 "colour": "#047857",
 "size":        3,
-"clickSelects": "iter",
-"help_clickSelects": "iter" 
+"clickSelects": "sample",
+"help_clickSelects": "sample" 
+},
+"types": {
+"x": "numeric",
+"y": "numeric",
+"clickSelects": "integer",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom8_hline_cumulative": {
+ "geom": "hline",
+"classed": "geom8_hline_cumulative",
+"aes": {
+"yintercept": "yintercept"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"linetype": "dashed",
+"colour": "#52525B" 
+},
+"types": {
+"yintercept": "numeric",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom9_tallrect_cumulative": {
+ "geom": "tallrect",
+"classed": "geom9_tallrect_cumulative",
+"aes": {
+"xmin": "sample - 0.4",
+"xmax": "sample + 0.4",
+"clickSelects": "sample"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"alpha":      0.2,
+"clickSelects": "sample",
+"help_clickSelects": "sample" 
+},
+"types": {
+"xmin": "numeric",
+"xmax": "numeric",
+"clickSelects": "integer",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom10_ribbon_cumulative": {
+ "geom": "ribbon",
+"classed": "geom10_ribbon_cumulative",
+"aes": {
+"x": "sample",
+"ymin": "pmin(cum_mean, pop_mean)",
+"ymax": "pmax(cum_mean, pop_mean)"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"fill": "#047857",
+"alpha":     0.15 
+},
+"types": {
+"x": "numeric",
+"ymin": "numeric",
+"ymax": "numeric",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom11_line_cumulative": {
+ "geom": "line",
+"classed": "geom11_line_cumulative",
+"aes": {
+"x": "sample",
+"y": "cum_mean"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"colour": "#047857",
+"size":      0.8 
+},
+"types": {
+"x": "numeric",
+"y": "numeric",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom12_point_cumulative": {
+ "geom": "point",
+"classed": "geom12_point_cumulative",
+"aes": {
+"x": "sample",
+"y": "cum_mean",
+"clickSelects": "sample"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"colour": "#18181B",
+"size":        3,
+"clickSelects": "sample",
+"help_clickSelects": "sample" 
 },
 "types": {
 "x": "numeric",
@@ -146,64 +379,68 @@
 } 
 },
 "time": {
- "variable": "iter",
-"ms":     1000,
-"sequence": [ "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15" ] 
+ "variable": "sample",
+"ms":      700,
+"sequence": [ "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20" ] 
 },
 "selectors": {
- "status": {
+ "selected": {
  "type": "multiple",
 "legend": true,
 "is.variable.value": false,
 "showSelected": true,
-"selected": [ "not sampled", "sampled" ],
-"levels": [ "not sampled", "sampled" ],
+"selected": [ "Not selected", "Selected" ],
+"levels": [ "Not selected", "Selected" ],
 "update": [
- "geom1_point_grid" 
+ "geom1_tile_population" 
 ] 
 },
-"iter": {
+"sample": {
  "is.variable.value": false,
 "type": "single",
 "showSelected": true,
+"chunks": "sample",
 "clickSelects": true,
 "selected": "1",
-"levels": [ "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15" ],
+"levels": [ "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20" ],
 "update": [
- "geom1_point_grid",
-"geom3_tallrect_mean",
-"geom5_point_mean" 
+ "geom1_tile_population",
+"geom2_text_population",
+"geom4_tallrect_means",
+"geom7_point_means",
+"geom9_tallrect_cumulative",
+"geom12_point_cumulative" 
 ] 
 } 
 },
 "plots": {
- "grid": {
+ "population": {
  "panel_margin_lines":     0.27,
 "legend": {
- "status": {
+ "selected": {
  "guide": "legend",
-"geoms": "point",
-"title": "status",
-"class": "status",
-"selector": "status",
+"geoms": "polygon",
+"title": "selected",
+"class": "selected",
+"selector": "selected",
 "is_discrete": true,
-"legend_type": [ "colour", "size" ],
+"legend_type": "fill",
 "text_size": "9.6pt",
 "title_size": "12pt",
 "entries": [
  {
- "pointcolour": "#D4D4D8",
-"pointsize":        4,
-"pointshape":       19,
-"pointstroke":      0.5,
-"label": "not sampled" 
+ "polygonfill": "#E4E4E7",
+"polygoncolour": "#FFFFFF",
+"polygonsize":      0.6,
+"polygonlinetype":        1,
+"label": "Not selected" 
 },
 {
- "pointcolour": "#047857",
-"pointsize":        6,
-"pointshape":       19,
-"pointstroke":      0.5,
-"label": "sampled" 
+ "polygonfill": "#047857",
+"polygoncolour": "#FFFFFF",
+"polygonsize":      0.6,
+"polygonlinetype":        1,
+"label": "Selected" 
 } 
 ] 
 } 
@@ -252,18 +489,30 @@
 "loc": {
  "x": [
  [
-        2,
+        1,
+       2,
+       3,
        4,
+       5,
        6,
-       8 
+       7,
+       8,
+       9,
+      10 
 ] 
 ],
 "y": [
  [
-        2,
+        1,
+       2,
+       3,
        4,
+       5,
        6,
-       8 
+       7,
+       8,
+       9,
+      10 
 ] 
 ] 
 } 
@@ -276,59 +525,113 @@
 "loc": {
  "x": [
  [
-        1,
+        0,
+     0.5,
+       1,
+     1.5,
        2,
+     2.5,
        3,
+     3.5,
        4,
+     4.5,
        5,
+     5.5,
        6,
+     6.5,
        7,
-       8 
+     7.5,
+       8,
+     8.5,
+       9,
+     9.5,
+      10,
+    10.5,
+      11 
 ] 
 ],
 "y": [
  [
-        1,
+        0,
+     0.5,
+       1,
+     1.5,
        2,
+     2.5,
        3,
+     3.5,
        4,
+     4.5,
        5,
+     5.5,
        6,
+     6.5,
        7,
-       8 
+     7.5,
+       8,
+     8.5,
+       9,
+     9.5,
+      10,
+    10.5,
+      11 
 ] 
 ] 
 } 
 },
 "axis1": {
  "x": [
-        2,
+        1,
+       2,
+       3,
        4,
+       5,
        6,
-       8 
+       7,
+       8,
+       9,
+      10 
 ],
 "xlab": [
- "2",
+ "1",
+"2",
+"3",
 "4",
+"5",
 "6",
-"8" 
+"7",
+"8",
+"9",
+"10" 
 ],
-"xrange": [     0.65,     8.35 ],
+"xrange": [        0,       11 ],
 "xline": false,
 "xticks": true,
 "y": [
-        2,
+        1,
+       2,
+       3,
        4,
+       5,
        6,
-       8 
+       7,
+       8,
+       9,
+      10 
 ],
 "ylab": [
- "2",
+ "1",
+"2",
+"3",
 "4",
+"5",
 "6",
-"8" 
+"7",
+"8",
+"9",
+"10" 
 ],
-"yrange": [     0.65,     8.35 ],
+"yrange": [    -0.15,    11.95 ],
 "yline": false,
 "yticks": true 
 },
@@ -343,18 +646,30 @@
 "yangle":        0,
 "yanchor": "end",
 "xlabs": [
- "2",
+ "1",
+"2",
+"3",
 "4",
+"5",
 "6",
-"8" 
+"7",
+"8",
+"9",
+"10" 
 ],
 "ylabs": [
- "2",
+ "1",
+"2",
+"3",
 "4",
+"5",
 "6",
-"8" 
+"7",
+"8",
+"9",
+"10" 
 ],
-"title": "Simple random sample (n = 10)",
+"title": "Simple random sampling (n = 15 from N = 100)",
 "title_size": "14.4pt",
 "options": {
  "width":      400,
@@ -366,10 +681,11 @@
 "last_in_row": null 
 },
 "geoms": [
- "geom1_point_grid" 
+ "geom1_tile_population",
+"geom2_text_population" 
 ] 
 },
-"mean": {
+"means": {
  "panel_margin_lines":     0.27,
 "legend": {},
 "strips": {
@@ -417,28 +733,25 @@
  "x": [
  [
         1,
-       2,
        3,
-       4,
        5,
-       6,
        7,
-       8,
        9,
-      10,
       11,
-      12,
       13,
-      14,
-      15 
+      15,
+      17,
+      19 
 ] 
 ],
 "y": [
  [
-       45,
+       46,
       48,
-      51,
-      54 
+      50,
+      52,
+      54,
+      56 
 ] 
 ] 
 } 
@@ -452,50 +765,42 @@
  "x": [
  [
         0,
-     0.5,
        1,
-     1.5,
        2,
-     2.5,
        3,
-     3.5,
        4,
-     4.5,
        5,
-     5.5,
        6,
-     6.5,
        7,
-     7.5,
        8,
-     8.5,
        9,
-     9.5,
       10,
-    10.5,
       11,
-    11.5,
       12,
-    12.5,
       13,
-    13.5,
       14,
-    14.5,
       15,
-    15.5,
-      16 
+      16,
+      17,
+      18,
+      19,
+      20,
+      21 
 ] 
 ],
 "y": [
  [
-       45,
-    46.5,
+       46,
+      47,
       48,
-    49.5,
+      49,
+      50,
       51,
-    52.5,
+      52,
+      53,
       54,
-    55.5 
+      55,
+      56 
 ] 
 ] 
 } 
@@ -503,58 +808,52 @@
 "axis1": {
  "x": [
         1,
-       2,
        3,
-       4,
        5,
-       6,
        7,
-       8,
        9,
-      10,
       11,
-      12,
       13,
-      14,
-      15 
+      15,
+      17,
+      19 
 ],
 "xlab": [
  "1",
-"2",
 "3",
-"4",
 "5",
-"6",
 "7",
-"8",
 "9",
-"10",
 "11",
-"12",
 "13",
-"14",
-"15" 
+"15",
+"17",
+"19" 
 ],
-"xrange": [    -0.14,    16.14 ],
+"xrange": [    -0.39,    21.39 ],
 "xline": false,
 "xticks": true,
 "y": [
-       45,
+       46,
       48,
-      51,
-      54 
+      50,
+      52,
+      54,
+      56 
 ],
 "ylab": [
- "45",
+ "46",
 "48",
-"51",
-"54" 
+"50",
+"52",
+"54",
+"56" 
 ],
-"yrange": [ 44.94615, 56.23324 ],
+"yrange": [ 45.76704, 56.57684 ],
 "yline": false,
 "yticks": true 
 },
-"xtitle": "Iteration",
+"xtitle": "Sample #",
 "strip_text_xsize": "12pt",
 "xsize": "12pt",
 "xangle":        0,
@@ -566,28 +865,25 @@
 "yanchor": "end",
 "xlabs": [
  "1",
-"2",
 "3",
-"4",
 "5",
-"6",
 "7",
-"8",
 "9",
-"10",
 "11",
-"12",
 "13",
-"14",
-"15" 
+"15",
+"17",
+"19" 
 ],
 "ylabs": [
- "45",
+ "46",
 "48",
-"51",
-"54" 
+"50",
+"52",
+"54",
+"56" 
 ],
-"title": "Sample mean by iteration",
+"title": "Sample mean by draw",
 "title_size": "14.4pt",
 "options": {
  "width":      400,
@@ -599,13 +895,231 @@
 "last_in_row": null 
 },
 "geoms": [
- "geom2_hline_mean",
-"geom3_tallrect_mean",
-"geom4_line_mean",
-"geom5_point_mean" 
+ "geom3_hline_means",
+"geom4_tallrect_means",
+"geom5_ribbon_means",
+"geom6_line_means",
+"geom7_point_means" 
+] 
+},
+"cumulative": {
+ "panel_margin_lines":     0.27,
+"legend": {},
+"strips": {
+ "top": [
+ "" 
+],
+"right": [
+ "" 
+],
+"n": {
+ "top":        0,
+"right":        0 
+} 
+},
+"layout": {
+ "PANEL": [ 1 ],
+"ROW": [ 1 ],
+"COL": [ 1 ],
+"SCALE_X": [ 1 ],
+"SCALE_Y": [ 1 ],
+"AXIS_X": [ true ],
+"AXIS_Y": [ true ],
+"coord_fixed": [ false ],
+"width_proportion": [        1 ],
+"height_proportion": [        1 ] 
+},
+"panel_background": {
+ "fill": "#FFFFFF",
+"colour": "transparent",
+"size":      0.5,
+"linetype":        1 
+},
+"panel_border": {
+ "fill": "transparent",
+"colour": "#7F7F7F",
+"size":      0.5,
+"linetype":        1 
+},
+"grid_major": {
+ "colour": "#E5E5E5",
+"size":      0.2,
+"linetype":        1,
+"lineend": "butt",
+"loc": {
+ "x": [
+ [
+        1,
+       3,
+       5,
+       7,
+       9,
+      11,
+      13,
+      15,
+      17,
+      19 
+] 
+],
+"y": [
+ [
+     50.5,
+      51,
+    51.5,
+      52,
+    52.5,
+      53 
+] 
 ] 
 } 
 },
-"source": "https://github.com/AditiSah05/animint2-gsoc-tests/blob/main/simple_random_sampling.R",
+"grid_minor": {
+ "colour": "#FAFAFA",
+"size":      0.5,
+"linetype":        1,
+"lineend": "butt",
+"loc": {
+ "x": [
+ [
+        0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21 
+] 
+],
+"y": [
+ [
+     50.5,
+   50.75,
+      51,
+   51.25,
+    51.5,
+   51.75,
+      52,
+   52.25,
+    52.5,
+   52.75,
+      53 
+] 
+] 
+} 
+},
+"axis1": {
+ "x": [
+        1,
+       3,
+       5,
+       7,
+       9,
+      11,
+      13,
+      15,
+      17,
+      19 
+],
+"xlab": [
+ "1",
+"3",
+"5",
+"7",
+"9",
+"11",
+"13",
+"15",
+"17",
+"19" 
+],
+"xrange": [    -0.39,    21.39 ],
+"xline": false,
+"xticks": true,
+"y": [
+     50.5,
+      51,
+    51.5,
+      52,
+    52.5,
+      53 
+],
+"ylab": [
+ "50.5",
+"51.0",
+"51.5",
+"52.0",
+"52.5",
+"53.0" 
+],
+"yrange": [ 50.47969, 53.09956 ],
+"yline": false,
+"yticks": true 
+},
+"xtitle": "Sample #",
+"strip_text_xsize": "12pt",
+"xsize": "12pt",
+"xangle":        0,
+"xanchor": "middle",
+"ytitle": "Cumulative mean",
+"strip_text_ysize": "12pt",
+"ysize": "12pt",
+"yangle":        0,
+"yanchor": "end",
+"xlabs": [
+ "1",
+"3",
+"5",
+"7",
+"9",
+"11",
+"13",
+"15",
+"17",
+"19" 
+],
+"ylabs": [
+ "50.5",
+"51.0",
+"51.5",
+"52.0",
+"52.5",
+"53.0" 
+],
+"title": "Cumulative mean converging to pop mean",
+"title_size": "14.4pt",
+"options": {
+ "width":      400,
+"height":      400 
+},
+"span": {
+ "rowspan": null,
+"colspan": null,
+"last_in_row": null 
+},
+"geoms": [
+ "geom8_hline_cumulative",
+"geom9_tallrect_cumulative",
+"geom10_ribbon_cumulative",
+"geom11_line_cumulative",
+"geom12_point_cumulative" 
+] 
+} 
+},
+"source": "https://github.com/AditiSah05/animint2-gsoc-tests/blob/main/medium/simple_random_sampling.R",
 "title": "Simple Random Sampling" 
 }
